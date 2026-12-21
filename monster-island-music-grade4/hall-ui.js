@@ -1,0 +1,9 @@
+ "use strict";
+function sharedHallOpen(){if(complete())archiveRun();if(screen==="hall")render()}
+function hallDate(s){const d=new Date(s);return Number.isFinite(d.getTime())?d.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"}):"기록일 미정"}
+function sharedHallPage(){
+ const current=complete(),stored=current?archiveRun():true,records=hallRecords();
+ return `<main class="legend-hall grand-hall"><section class="hall-entrance ${current?"induction":"visiting"}"><div class="hall-light"></div>${current?confetti():""}<div class="hall-entrance-title"><span class="hall-crown">♛</span><h1>명예의 전당</h1><p>${current?"위대한 음악 탐험가의 귀환":"풍향섬 북쪽 · 황금 성전"}</p></div><div class="hall-entrance-foot">${current?`<div class="hall-champion golden-plaque">${explorerArt()}<div><h2>${esc(S.nickname)}</h2><strong>전설의 음악 마스터</strong><p>축하해요! 6개 섬과 별빛 성소 완주</p></div></div>${teacherTalk("정말 자랑스럽구나! 너의 완주 기록을 명예의 전당에 보관했단다.","",8)}`:`${teacherTalk("어서 오렴! 음악 미션을 모두 완주하면 너의 전설이 이곳에 기록될 거야.","",0)}`}</div></section>
+ <div class="hall-gallery"><section class="hall-records new-hall-records"><div class="hall-records-heading"><h2>나의 탐험 기록</h2><span>완주 ${records.length}회</span></div><div class="lifetime-study hall-lifetime"><div><b>${lifetimeUnique()}/600</b><span>누적 만나 본 문항</span></div><div><b>${lifetimeAttempts()}</b><span>누적 음악 도전</span></div><div><b>${records.length}</b><span>완주 기록</span></div></div>${records.length?records.map((r,i)=>recordCard(r,i,r.id===S.runId)).join(""):'<p class="hall-empty">아직 완주 기록이 없어요. 첫 모험을 완성해 보세요!</p>'}<p class="record-local-note">개인 학습 기록은 이 기기에만 저장돼요.</p></section>
+ <div class="hall-primary-actions">${current?btn("기록 보관하고 "+(S.expedition+1)+"회차 탐험 떠나기","hallNewAdventure","primary",stored?"":"disabled")+btn("추가 모험 계속하기","win","secondary"):""}${btn(S.started?"탐험 지도":"첫 화면",S.started?"map":"home","secondary")}</div></div></main>`;
+}
